@@ -1,10 +1,9 @@
-<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Fox Frenzy</title>
+<title>funny fox thingy</title>
 <style>
   body { margin: 0; overflow: hidden; background: #f0f0f0; }
-  img { position: absolute; cursor: pointer; transition: transform 0.2s; }
+  img { position: absolute; cursor: pointer; transition: all 0.2s ease; }
 </style>
 </head>
 <body>
@@ -20,21 +19,20 @@ const foxes = [
   'https://pngimg.com/d/fox_PNG23126.png',
   'https://static.vecteezy.com/system/resources/previews/054/606/398/non_2x/funny-fox-illustration-png.png',
   'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
-
-    'https://png.pngtree.com/png-clipart/20241009/original/pngtree-fox-in-the-winter-forest-hunting-a-prey-png-image_16252653.png',
+  'https://png.pngtree.com/png-clipart/20241009/original/pngtree-fox-in-the-winter-forest-hunting-a-prey-png-image_16252653.png',
   'https://pngimg.com/d/fox_PNG23165.png',
   'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
   'https://purepng.com/public/uploads/large/purepng.com-foxanimalsfox-9815246712019smh9.png',
   'https://pngimg.com/d/fox_PNG23126.png',
   'https://static.vecteezy.com/system/resources/previews/054/606/398/non_2x/funny-fox-illustration-png.png',
   'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
-    'https://png.pngtree.com/png-clipart/20241009/original/pngtree-fox-in-the-winter-forest-hunting-a-prey-png-image_16252653.png',
+  'https://png.pngtree.com/png-clipart/20241009/original/pngtree-fox-in-the-winter-forest-hunting-a-prey-png-image_16252653.png',
   'https://pngimg.com/d/fox_PNG23165.png',
   'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
   'https://purepng.com/public/uploads/large/purepng.com-foxanimalsfox-9815246712019smh9.png',
   'https://pngimg.com/d/fox_PNG23126.png',
   'https://static.vecteezy.com/system/resources/previews/054/606/398/non_2x/funny-fox-illustration-png.png',
-  'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
+  'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png'
 ];
 
 const foxElements = [];
@@ -42,25 +40,60 @@ const foxElements = [];
 foxes.forEach(src => {
   const img = document.createElement('img');
   img.src = src;
-  img.style.width = `${50 + Math.random() * 150}px`;
-  img.style.left = `${Math.random() * (window.innerWidth - 200)}px`;
-  img.style.top = `${Math.random() * (window.innerHeight - 200)}px`;
+  img.style.width = `${50 + Math.random() * 300}px`;
+  img.style.left = `${Math.random() * (window.innerWidth - 400)}px`;
+  img.style.top = `${Math.random() * (window.innerHeight - 400)}px`;
   document.body.appendChild(img);
   foxElements.push(img);
 });
-
+ 
 function moveFoxes() {
   foxElements.forEach(img => {
-    const size = 50 + Math.random() * 150;
+    const size = 50 + Math.random() * 200;
     const maxX = window.innerWidth - size;
     const maxY = window.innerHeight - size;
     img.style.width = `${size}px`;
     img.style.left = `${Math.random() * maxX}px`;
     img.style.top = `${Math.random() * maxY}px`;
+    img.style.zIndex = '1';
   });
 }
 
+function hugeCenterFox() {
+  // 80% chance to skip this round
+  if (Math.random() < 0.8) {
+    setTimeout(hugeCenterFox, 2000 + Math.random() * 5000);
+    return;
+  }
+
+  const fox = foxElements[Math.floor(Math.random() * foxElements.length)];
+  const originalWidth = fox.offsetWidth;
+  const originalLeft = fox.offsetLeft;
+  const originalTop = fox.offsetTop;
+
+  fox.style.width = `${window.innerWidth * 0.8}px`;
+  fox.style.left = `${window.innerWidth/2 - window.innerWidth*0.4}px`;
+  fox.style.top = `${window.innerHeight/2 - window.innerWidth*0.4}px`;
+  fox.style.zIndex = '999';
+
+  setTimeout(() => {
+    fox.style.width = `${originalWidth}px`;
+    fox.style.left = `${originalLeft}px`;
+    fox.style.top = `${originalTop}px`;
+    fox.style.zIndex = '1';
+    // next huge fox in 3–7 seconds
+    setTimeout(hugeCenterFox, 3000 + Math.random() * 4000);
+  }, 1000);
+}
+
+// Start first huge fox after 3–7 seconds
+setTimeout(hugeCenterFox, 3000 + Math.random() * 4000);
+
+// Move foxes every 20ms
 setInterval(moveFoxes, 20);
+
+// Start the huge center fox after a random 1-5 sec cooldown
+setTimeout(hugeCenterFox, 1000 + Math.random() * 4000);
 </script>
 
 </body>
