@@ -1,0 +1,67 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fox Frenzy</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #f0f0f0; }
+  img { position: absolute; cursor: pointer; transition: transform 0.2s; }
+</style>
+</head>
+<body>
+
+<audio src="https://mp3zvuky.cz/wp-content/uploads/2019/01/chicken_song.mp3?_=1" autoplay loop></audio>
+
+<script>
+const foxes = [
+  'https://png.pngtree.com/png-clipart/20241009/original/pngtree-fox-in-the-winter-forest-hunting-a-prey-png-image_16252653.png',
+  'https://pngimg.com/d/fox_PNG23165.png',
+  'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
+  'https://purepng.com/public/uploads/large/purepng.com-foxanimalsfox-9815246712019smh9.png',
+  'https://pngimg.com/d/fox_PNG23126.png',
+  'https://static.vecteezy.com/system/resources/previews/054/606/398/non_2x/funny-fox-illustration-png.png',
+  'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
+
+    'https://png.pngtree.com/png-clipart/20241009/original/pngtree-fox-in-the-winter-forest-hunting-a-prey-png-image_16252653.png',
+  'https://pngimg.com/d/fox_PNG23165.png',
+  'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
+  'https://purepng.com/public/uploads/large/purepng.com-foxanimalsfox-9815246712019smh9.png',
+  'https://pngimg.com/d/fox_PNG23126.png',
+  'https://static.vecteezy.com/system/resources/previews/054/606/398/non_2x/funny-fox-illustration-png.png',
+  'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
+    'https://png.pngtree.com/png-clipart/20241009/original/pngtree-fox-in-the-winter-forest-hunting-a-prey-png-image_16252653.png',
+  'https://pngimg.com/d/fox_PNG23165.png',
+  'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
+  'https://purepng.com/public/uploads/large/purepng.com-foxanimalsfox-9815246712019smh9.png',
+  'https://pngimg.com/d/fox_PNG23126.png',
+  'https://static.vecteezy.com/system/resources/previews/054/606/398/non_2x/funny-fox-illustration-png.png',
+  'https://foxesworlds.com/wp-content/uploads/preguntas_frecuentes_200.png',
+];
+
+const foxElements = [];
+
+foxes.forEach(src => {
+  const img = document.createElement('img');
+  img.src = src;
+  img.style.width = `${50 + Math.random() * 150}px`;
+  img.style.left = `${Math.random() * (window.innerWidth - 200)}px`;
+  img.style.top = `${Math.random() * (window.innerHeight - 200)}px`;
+  document.body.appendChild(img);
+  foxElements.push(img);
+});
+
+function moveFoxes() {
+  foxElements.forEach(img => {
+    const size = 50 + Math.random() * 150;
+    const maxX = window.innerWidth - size;
+    const maxY = window.innerHeight - size;
+    img.style.width = `${size}px`;
+    img.style.left = `${Math.random() * maxX}px`;
+    img.style.top = `${Math.random() * maxY}px`;
+  });
+}
+
+setInterval(moveFoxes, 20);
+</script>
+
+</body>
+</html>
